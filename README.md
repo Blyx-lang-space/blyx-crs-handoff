@@ -1,10 +1,12 @@
 # Crs Handoff
 
-![Package logo](vendor/crs_handoff/assets/logo.png)
+![Kea](vendor/crs_handoff/assets/logo.png)
 
 Require the expected coordinate-system identifier before allowing a vector-layer merge.
 
-Maps, environment and scientific acquisition · framework · 0.1.1
+Maps, environment and scientific acquisition · framework · 0.1.2
+
+Framework bird: Kea.
 
 ## Drive the workflow
 
@@ -37,10 +39,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo crs_handoff@0.1.1
+nest demo crs_handoff@0.1.2
 blyxc native-run crs_handoff-demo/main.blyx
 ```
 
-Install with `nest add crs_handoff@0.1.1` and import `vendor::crs_handoff::crs_handoff`.
+Install with `nest add crs_handoff@0.1.2` and import `vendor::crs_handoff::crs_handoff`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

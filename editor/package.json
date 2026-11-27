@@ -2,7 +2,7 @@
   "name": "blyx-crs-handoff",
   "displayName": "Crs Handoff for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Require the expected coordinate-system identifier before allowing a vector-layer merge.",
   "license": "MIT",
   "engines": {
