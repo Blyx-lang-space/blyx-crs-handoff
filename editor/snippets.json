@@ -1,0 +1,27 @@
+{
+  "crs_handoff_start": {
+    "prefix": "crs_handoff_start",
+    "body": "crs_handoff_start()",
+    "description": "Crs Handoff \u00b7 Require the expected coordinate-system identifier before allowing a vector-layer merge."
+  },
+  "crs_handoff_step": {
+    "prefix": "crs_handoff_step",
+    "body": "crs_handoff_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Crs Handoff \u00b7 Require the expected coordinate-system identifier before allowing a vector-layer merge."
+  },
+  "crs_handoff_command": {
+    "prefix": "crs_handoff_command",
+    "body": "crs_handoff_command(${1:snapshot})",
+    "description": "Crs Handoff \u00b7 Require the expected coordinate-system identifier before allowing a vector-layer merge."
+  },
+  "crs_handoff_replay": {
+    "prefix": "crs_handoff_replay",
+    "body": "crs_handoff_replay(${1:events}, ${2:values})",
+    "description": "Crs Handoff \u00b7 Require the expected coordinate-system identifier before allowing a vector-layer merge."
+  },
+  "Import crs_handoff": {
+    "prefix": "use_crs_handoff",
+    "body": "use vendor::crs_handoff::crs_handoff;",
+    "description": "Import the installed Crs Handoff module"
+  }
+}

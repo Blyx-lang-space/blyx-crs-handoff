@@ -1,0 +1,33 @@
+use std::cli;
+use vendor::crs_handoff::crs_handoff;
+
+fn main() {
+    let mut state = crs_handoff_start();
+    state = crs_handoff_step(state, "expect", 4326.0);
+    println!(crs_handoff_command(state));
+    state = crs_handoff_step(state, "layer", 3857.0);
+    println!(crs_handoff_command(state));
+    state = crs_handoff_step(state, "transformed", 4326.0);
+    println!(crs_handoff_command(state));
+    state = crs_handoff_step(state, "merge", 0.0);
+    println!(crs_handoff_command(state));
+    println!(len(crs_handoff_step([], "bad", 0.0)));
+    println!(crs_handoff_command(crs_handoff_step(crs_handoff_start(), "unrecognized", 0.0)));
+    println!(len(crs_handoff_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "expect");
+    events = args_push(events, "layer");
+    events = args_push(events, "transformed");
+    events = args_push(events, "merge");
+    println!(crs_handoff_command(crs_handoff_replay(events, [4326, 3857, 4326, 0])));
+    let branch_0 = crs_handoff_step([0, 0, 0], "expect", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && crs_handoff_command(branch_0) == "record_target_crs");
+    let branch_1 = crs_handoff_step([1, 0, 0], "layer", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && crs_handoff_command(branch_1) == "accept_alignment");
+    let branch_2 = crs_handoff_step([1, 0, 0], "layer", 1.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && crs_handoff_command(branch_2) == "transform_layer");
+    let branch_3 = crs_handoff_step([3, 0, 0], "transformed", 0.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && crs_handoff_command(branch_3) == "accept_alignment");
+    let branch_4 = crs_handoff_step([2, 0, 0], "merge", 0.0);
+    println!(at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && crs_handoff_command(branch_4) == "merge_layer");
+}

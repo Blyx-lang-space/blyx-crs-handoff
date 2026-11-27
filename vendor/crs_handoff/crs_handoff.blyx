@@ -1,0 +1,65 @@
+// Require the expected coordinate-system identifier before allowing a vector-layer merge.
+use std::cli;
+
+pub fn crs_handoff_start() -> vector { [0, 0, 0] }
+
+pub fn crs_handoff_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 5.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 5.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "expect" && value>0.0 {
+            return [1, value, 1]; // record_target_crs
+        }
+    }
+    // checking
+    if phase == 1.0 {
+        if event == "layer" && value==saved {
+            return [2, saved, 2]; // accept_alignment
+        }
+        if event == "layer" && value!=saved {
+            return [3, saved, 3]; // transform_layer
+        }
+    }
+    // ready
+    if phase == 2.0 {
+        if event == "merge" {
+            return [4, saved, 4]; // merge_layer
+        }
+    }
+    // reproject
+    if phase == 3.0 {
+        if event == "transformed" && value==saved {
+            return [2, saved, 2]; // accept_alignment
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn crs_handoff_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "record_target_crs"; }
+    if action == 2.0 { return "accept_alignment"; }
+    if action == 3.0 { return "transform_layer"; }
+    if action == 4.0 { return "merge_layer"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn crs_handoff_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = crs_handoff_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = crs_handoff_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}
