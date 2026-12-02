@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = crs_handoff_verify_install();
+    if failed != 0 {
+        stderr_line("crs_handoff: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(crs_handoff_check_name(failed));
+        process_exit(1);
+    }
+    println!("crs_handoff: installation checks passed");
+}

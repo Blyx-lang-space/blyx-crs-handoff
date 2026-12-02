@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use crs_handoff;
+
+pub fn crs_handoff_verify_install() -> i64 {
+    let mut state = crs_handoff_start();
+    state = crs_handoff_step(state, "expect", 4326.0);
+    if (crs_handoff_command(state)) != "record_target_crs" { return 1; }
+    state = crs_handoff_step(state, "layer", 3857.0);
+    if (crs_handoff_command(state)) != "transform_layer" { return 2; }
+    state = crs_handoff_step(state, "transformed", 4326.0);
+    if (crs_handoff_command(state)) != "accept_alignment" { return 3; }
+    state = crs_handoff_step(state, "merge", 0.0);
+    if (crs_handoff_command(state)) != "merge_layer" { return 4; }
+    if (len(crs_handoff_step([], "bad", 0.0))) != 0 { return 5; }
+    if (crs_handoff_command(crs_handoff_step(crs_handoff_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(crs_handoff_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "expect");
+    events = args_push(events, "layer");
+    events = args_push(events, "transformed");
+    events = args_push(events, "merge");
+    if (crs_handoff_command(crs_handoff_replay(events, [4326, 3857, 4326, 0]))) != "merge_layer" { return 8; }
+    let branch_0 = crs_handoff_step([0, 0, 0], "expect", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && crs_handoff_command(branch_0) == "record_target_crs") != true { return 9; }
+    let branch_1 = crs_handoff_step([1, 0, 0], "layer", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && crs_handoff_command(branch_1) == "accept_alignment") != true { return 10; }
+    let branch_2 = crs_handoff_step([1, 0, 0], "layer", 1.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && crs_handoff_command(branch_2) == "transform_layer") != true { return 11; }
+    let branch_3 = crs_handoff_step([3, 0, 0], "transformed", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && crs_handoff_command(branch_3) == "accept_alignment") != true { return 12; }
+    let branch_4 = crs_handoff_step([2, 0, 0], "merge", 0.0);
+    if (at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && crs_handoff_command(branch_4) == "merge_layer") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn crs_handoff_check_name(code: i64) -> str {
+    if code == 1 { return "expect 4326.0: record_target_crs"; }
+    if code == 2 { return "layer 3857.0: transform_layer"; }
+    if code == 3 { return "transformed 4326.0: accept_alignment"; }
+    if code == 4 { return "merge 0.0: merge_layer"; }
+    if code == 5 { return "len(crs_handoff_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "crs_handoff_command(crs_handoff_step(crs_handoff_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(crs_handoff_replay(args_new(), [1]))"; }
+    if code == 8 { return "crs_handoff_command(crs_handoff_replay(events, [4326, 3857, 4326, 0]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && crs_handoff_command(branch_0) == \"record_target_crs\""; }
+    if code == 10 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && crs_handoff_command(branch_1) == \"accept_alignment\""; }
+    if code == 11 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && crs_handoff_command(branch_2) == \"transform_layer\""; }
+    if code == 12 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && crs_handoff_command(branch_3) == \"accept_alignment\""; }
+    if code == 13 { return "at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && crs_handoff_command(branch_4) == \"merge_layer\""; }
+    ""
+}

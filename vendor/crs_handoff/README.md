@@ -2,7 +2,7 @@
 
 Require the expected coordinate-system identifier before allowing a vector-layer merge.
 
-Maps, environment and scientific acquisition · framework · 0.1.2
+Maps, environment and scientific acquisition · framework · 0.1.3
 
 Framework bird: Kea.
 
@@ -40,3 +40,20 @@ blyxc native-run crs_handoff-demo/main.blyx
 Install with `nest add crs_handoff@0.1.2` and import `vendor::crs_handoff::crs_handoff`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/crs_handoff/verify_install.blyx
+```
+
+On success it prints `crs_handoff: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 13 checks from your own Blyx test program, import `vendor::crs_handoff::verification` and call `crs_handoff_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `crs_handoff_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->
