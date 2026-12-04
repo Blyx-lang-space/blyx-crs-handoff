@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use crs_handoff;
+
+fn main() {
+    let initial = crs_handoff_cursor();
+    let first = crs_handoff_replay_window(initial, 0, args_push(args_new(), "expect"), [4326.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "expect"), "layer"), "transformed"), "merge");
+    let values = [4326.0, 3857.0, 4326.0, 0.0];
+    let finished = crs_handoff_replay_window(first, 0, remaining, values);
+    let repeated = crs_handoff_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(crs_handoff_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
